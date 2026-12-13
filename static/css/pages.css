@@ -539,3 +539,58 @@
   .faq-cta-box p{font-size:14px;margin-bottom:18px;}
   .btn-cta-main,.btn-cta-sub{width:100%;justify-content:center;font-size:14.5px;padding:12px 20px;}
 }
+
+/* Animated CodeNite atmosphere and page-wide motion */
+body:not(.home){
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+}
+
+body:not(.home)::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-2%;
+  pointer-events:none;
+  background-image:
+    linear-gradient(155deg,rgba(250,248,255,.48),rgba(250,248,255,.76)),
+    url("../images/background-wide.jpg");
+  background-position:center,center 42%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transform:scale(1.02);
+  animation:wallpaperDrift 28s ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+body:not(.home)>main{
+  position:relative;
+  z-index:1;
+}
+
+body:not(.home) .nav{
+  animation:navArrive .7s cubic-bezier(.16,1,.3,1) both;
+}
+
+body:not(.home) .logo-i{
+  transform-origin:center;
+  animation:logoArrive .8s .12s cubic-bezier(.16,1,.3,1) both;
+}
+
+body:not(.home) main .scroll-reveal{
+  opacity:0;
+  transform:translate3d(0,28px,0) scale(.985);
+  filter:blur(7px);
+  transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .65s ease;
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform,filter;
+}
+
+body:not(.home) main .scroll-reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
+  will-change:auto;
+}
+
