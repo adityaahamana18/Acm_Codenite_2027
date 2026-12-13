@@ -594,3 +594,265 @@ body:not(.home) main .scroll-reveal.is-visible{
   will-change:auto;
 }
 
+body:not(.home) .event-hero-title,
+body:not(.home) .prize-hero-title,
+body:not(.home) .about-hero-title,
+body:not(.home) .faq-hero-title,
+body:not(.home) .gallery-title{
+  animation:titleArrive .9s .16s cubic-bezier(.16,1,.3,1) both;
+}
+
+body:not(.home) .event-hero-badge,
+body:not(.home) .prize-hero-badge,
+body:not(.home) .about-hero-badge,
+body:not(.home) .faq-hero-badge,
+body:not(.home) .gallery-badge{
+  animation:floatSoft 4s ease-in-out infinite,badgeGlow 3.5s ease-in-out infinite;
+}
+
+body:not(.home) .event-round-overview-card,
+body:not(.home) .schedule-day-column,
+body:not(.home) .timeline-slot-card,
+body:not(.home) .story-card,
+body:not(.home) .prize-summary-card,
+body:not(.home) .podium-card,
+body:not(.home) .perk-item-card,
+body:not(.home) .gallery-card,
+body:not(.home) .faq-card,
+body:not(.home) .event-cta-box,
+body:not(.home) .about-cta-box,
+body:not(.home) .prize-cta-box,
+body:not(.home) .faq-cta-box{
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease;
+}
+
+body:not(.home) .event-round-overview-card:hover,
+body:not(.home) .schedule-day-column:hover,
+body:not(.home) .story-card:hover,
+body:not(.home) .prize-summary-card:hover,
+body:not(.home) .podium-card:hover,
+body:not(.home) .perk-item-card:hover,
+body:not(.home) .gallery-card:hover,
+body:not(.home) .faq-card:hover{
+  transform:translateY(-7px) scale(1.01);
+  box-shadow:0 20px 46px rgba(86,45,160,.16);
+}
+
+body:not(.home) .timeline-slot-card:hover{
+  transform:translateX(7px) scale(1.01);
+}
+
+body:not(.home) .story-icon,
+body:not(.home) .prize-summary-icon,
+body:not(.home) .perk-icon-circle,
+body:not(.home) .gallery-icon,
+body:not(.home) .help-icon-wrap{
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease;
+}
+
+body:not(.home) .story-card:hover .story-icon,
+body:not(.home) .prize-summary-card:hover .prize-summary-icon,
+body:not(.home) .perk-item-card:hover .perk-icon-circle,
+body:not(.home) .gallery-card:hover .gallery-icon{
+  transform:translateY(-5px) rotate(-7deg) scale(1.1);
+  box-shadow:0 10px 24px rgba(109,40,217,.2);
+}
+
+body:not(.home) .btn-cta-main,
+body:not(.home) .btn-cta-sub,
+body:not(.home) .help-contact-btn,
+body:not(.home) .btn-reg{
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,filter .25s ease;
+}
+
+body:not(.home) .btn-cta-main:hover,
+body:not(.home) .help-contact-btn:hover,
+body:not(.home) .btn-reg:hover{
+  transform:translateY(-3px) scale(1.025);
+  box-shadow:0 12px 30px rgba(109,40,217,.28);
+}
+
+body:not(.home) .faq-card[open] .faq-answer{
+  animation:answerArrive .42s cubic-bezier(.16,1,.3,1) both;
+}
+
+body:not(.home) .faq-card[open] .faq-chevron{
+  transform:rotate(180deg);
+  background:#e9ddff;
+}
+
+body:not(.home) .developer-overlay:not([hidden]) .developer-card{
+  animation:modalArrive .55s cubic-bezier(.16,1,.3,1) both;
+}
+
+body:not(.home) .developer-overlay:not([hidden]) .developer-avatar{
+  animation:avatarArrive .65s .12s cubic-bezier(.16,1,.3,1) both;
+}
+
+@media (max-width:768px){
+  body:not(.home)::before{
+    background-image:
+      linear-gradient(155deg,rgba(250,248,255,.78),rgba(250,248,255,.88)),
+      url("../images/background-m.jpg");
+    background-position:center,center top;
+    background-size:cover;
+    animation:wallpaperDriftMobile 30s ease-in-out infinite alternate;
+  }
+
+  body:not(.home) .event-round-overview-card:hover,
+  body:not(.home) .schedule-day-column:hover,
+  body:not(.home) .story-card:hover,
+  body:not(.home) .prize-summary-card:hover,
+  body:not(.home) .podium-card:hover,
+  body:not(.home) .perk-item-card:hover,
+  body:not(.home) .gallery-card:hover,
+  body:not(.home) .faq-card:hover{
+    transform:translateY(-3px);
+  }
+}
+
+body.home .hero .badge{
+  animation:heroRise .8s .05s cubic-bezier(.16,1,.3,1) both,badgeGlow 4s 1s ease-in-out infinite;
+}
+
+body.home .hero h1{
+  animation:heroRise .9s .16s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.home .hero>p:not(.script){
+  animation:heroRise .8s .32s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.home .swoosh path{
+  stroke-dasharray:400;
+  stroke-dashoffset:400;
+  animation:drawStroke 1.15s .42s ease-out forwards;
+}
+
+body.home .feat .tile{
+  animation:tileFloat 4s ease-in-out infinite;
+}
+
+body.home .feat .feat-card:nth-child(2) .tile{animation-delay:.35s}
+body.home .feat .feat-card:nth-child(3) .tile{animation-delay:.7s}
+body.home .feat .feat-card:nth-child(4) .tile{animation-delay:1.05s}
+
+body.home .char-wrap{
+  animation:characterFloat 7s 1s ease-in-out infinite;
+}
+
+body.home .card-shell{
+  animation:cardArrive .9s .48s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.home .card-in:after{
+  animation:cardEdgePulse 4s ease-in-out infinite;
+}
+
+body.home .btn-main,
+body.home .btn-reg-team,
+body.home .btn-g{
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,filter .25s ease;
+}
+
+body.home .btn-main:hover,
+body.home .btn-reg-team:hover,
+body.home .btn-g:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 12px 30px rgba(109,40,217,.3);
+}
+
+@keyframes wallpaperDrift{
+  from{transform:scale(1.02) translate3d(0,0,0)}
+  to{transform:scale(1.07) translate3d(-.35%,.35%,0)}
+}
+
+@keyframes wallpaperDriftMobile{
+  from{transform:scale(1.02) translate3d(0,0,0)}
+  to{transform:scale(1.06) translate3d(0,-.45%,0)}
+}
+
+@keyframes navArrive{
+  from{opacity:0;transform:translateY(-14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes logoArrive{
+  from{opacity:0;transform:scale(.72) rotate(-12deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+
+@keyframes titleArrive{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes heroRise{
+  from{opacity:0;transform:translateY(24px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes cardArrive{
+  from{opacity:0;transform:translateY(32px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes characterFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+@keyframes tileFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-7px) rotate(3deg)}
+}
+
+@keyframes badgeGlow{
+  0%,100%{box-shadow:0 4px 14px rgba(109,40,217,.08)}
+  50%{box-shadow:0 8px 26px rgba(109,40,217,.2)}
+}
+
+@keyframes drawStroke{
+  to{stroke-dashoffset:0}
+}
+
+@keyframes answerArrive{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes modalArrive{
+  from{opacity:0;transform:translateY(22px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes avatarArrive{
+  from{opacity:0;transform:scale(.7) rotate(-10deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+
+@keyframes cardEdgePulse{
+  0%,100%{border-color:rgba(168,85,247,.38);box-shadow:0 0 0 rgba(168,85,247,0)}
+  50%{border-color:rgba(192,132,252,.8);box-shadow:0 0 22px rgba(168,85,247,.18)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body:not(.home)::before{animation:none}
+  body.home .hero .badge,
+  body.home .hero h1,
+  body.home .hero>p:not(.script),
+  body.home .swoosh path,
+  body.home .feat .tile,
+  body.home .char-wrap,
+  body.home .card-shell,
+  body.home .card-in:after{
+    animation:none!important;
+  }
+
+  body:not(.home) main .scroll-reveal{
+    opacity:1;
+    transform:none;
+    filter:none;
+    transition:none;
+  }
+}
