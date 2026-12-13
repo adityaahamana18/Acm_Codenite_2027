@@ -70,6 +70,29 @@
     });
   }
 
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+      'body:not(.home) main > section, body:not(.home) main article, body:not(.home) main .faq-card, body:not(.home) main .stat-pill, body:not(.home) main .sec-head'
+    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+    revealTargets.forEach((element) => {
+      const siblingIndex = element.parentElement
+        ? Array.prototype.indexOf.call(element.parentElement.children, element)
+        : 0;
+      element.style.setProperty('--reveal-delay', `${Math.min(siblingIndex, 4) * 80}ms`);
+      element.classList.add('scroll-reveal');
+      revealObserver.observe(element);
+    });
+  }
+
   // Flash toasts auto-fade
   setTimeout(() => {
     document.querySelectorAll('.toast').forEach(t => {
