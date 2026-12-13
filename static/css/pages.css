@@ -195,12 +195,23 @@
   .gallery-badge{font-size:12px;padding:7px 14px;}
   .gallery-options{grid-template-columns:1fr;gap:14px;margin-top:18px;}
   .gallery-card{min-height:220px;padding:24px 18px;}
-  .developer-card{padding:1.5rem 1.125rem;}
-  .developer-profile-head{gap:.875rem;padding-right:1.5rem;}
-  .developer-photo{width:5.25rem;height:5.25rem;border-radius:50%;}
-  .developer-profile-head h2{font-size:1.35rem;}
-  .developer-card .developer-links a{font-size:.75rem;padding:.5rem .7rem;}
-  .developer-footer{flex-direction:column;gap:.25rem;}
+  .developer-overlay{padding:.75rem;}
+  .developer-card{width:100%;max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem);padding:1.25rem 1rem 1rem;border-radius:1.25rem;text-align:center;}
+  .developer-close{top:.5rem;right:.5rem;width:2.25rem;height:2.25rem;font-size:1.5rem;}
+  .developer-profile-head{flex-direction:column;align-items:center;gap:.65rem;padding:0 1.75rem;text-align:center;}
+  .developer-photo{width:6rem;height:6rem;border-radius:50%;}
+  .developer-profile-head .developer-eyebrow{font-size:.8rem;}
+  .developer-profile-head h2{font-size:1.65rem;line-height:1.2;}
+  .developer-role{font-size:1.05rem;}
+  .developer-project{margin:.9rem 0;padding:1rem;text-align:center;}
+  .developer-project h3{font-size:1.15rem;}
+  .developer-project p{font-size:1.05rem;line-height:1.55;}
+  .developer-stack-title{font-size:1.05rem;text-align:center;}
+  .developer-tech-stack{justify-content:center;gap:.5rem;margin-bottom:.9rem;}
+  .developer-tech-stack li{padding:.45rem .75rem;font-size:.9rem;}
+  .developer-card .developer-links{justify-content:center;}
+  .developer-card .developer-links a{padding:.6rem .8rem;font-size:.9rem;}
+  .developer-footer{flex-direction:column;align-items:center;gap:.35rem;font-size:.9rem;text-align:center;}
 }
 
 @media (max-width:768px){

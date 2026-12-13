@@ -44,8 +44,8 @@
  .home .menu-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--secondary);border-radius:12px;background:#fff;color:var(--primary);cursor:pointer}
  .home .nav-links{display:none;position:absolute;top:calc(100% + 6px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:6px;padding:14px;border:1px solid #e9d5ff;border-radius:18px;background:#fff;box-shadow:0 18px 45px rgba(0,0,0,.18);z-index:99}
  .home .nav-links.open{display:flex}
- .home .nav-links a,.home .nav-links .developer-trigger{display:flex;align-items:center;gap:12px;padding:11px 16px;border:0;border-radius:12px;color:#1e1438;font-size:16px;line-height:1.5;font-weight:600;text-align:left}
- .home .nav-links .developer-trigger{width:100%;justify-content:flex-start;box-sizing:border-box;background:transparent}
+ .home .nav-links a,.home .nav-links .developer-trigger{display:flex;align-items:center;gap:12px;padding:11px 16px;border:0;border-radius:12px;color:#1e1438;font-size:16px;line-height:1.5;font-weight:600;text-align:center;box-sizing:border-box;min-height:44px;width:100%;justify-content:center}
+ .home .nav-links .developer-trigger{width:100%;justify-content:center;background:transparent;-webkit-appearance:none;appearance:none;font-family:inherit}
  .home .btn-reg{position:static;display:inline-flex!important;width:auto;height:44px;padding:0 14px;font-size:14px}
 }
 
@@ -66,8 +66,8 @@
  .home .btn-reg .i{color:#6d28d9;font-size:26px;stroke-width:2.8}
  .home .menu-btn{position:absolute;left:764px;top:30px;width:54px;height:54px;border:0;background:none;font-size:46px;color:#0f0b2a;border-radius:0}
  .home .nav-links{top:104px;left:24px;right:24px;border-radius:30px;padding:16px}
- .home .nav-links a,.home .nav-links .developer-trigger{font-size:32px;line-height:1.5;padding:22px 24px;border-radius:20px}
- .home .nav-links .developer-trigger{width:100%;justify-content:flex-start;box-sizing:border-box;text-align:left;color:#1e1438}
+ .home .nav-links a,.home .nav-links .developer-trigger{font-size:32px;line-height:1.5;padding:22px 24px;border-radius:20px;box-sizing:border-box;min-height:44px;width:100%;justify-content:center;text-align:center}
+ .home .nav-links .developer-trigger{width:100%;justify-content:center;text-align:center;color:#1e1438;-webkit-appearance:none;appearance:none;font-family:inherit}
  .home .hero{position:static;padding:0;max-width:none}
  .home .badge{position:absolute;left:48px;top:171px;height:53px;font-size:24px;padding:0 26px 0 20px;gap:16px;border:2px solid #b9a5f2}
  .home .badge .i{font-size:36px}
@@ -109,8 +109,8 @@
  body:not(.home) .menu-btn{display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--secondary);border-radius:12px;width:44px;height:44px;font-size:24px;color:var(--primary);cursor:pointer;box-shadow:0 4px 14px rgba(109,40,217,.1)}
  body:not(.home) .nav-links{display:none;position:absolute;top:calc(100% + 6px);left:12px;right:12px;flex-direction:column;align-items:stretch;background:#130c2e;border:1.5px solid #a855f7;border-radius:20px;padding:14px;gap:6px;box-shadow:0 18px 45px rgba(0,0,0,.5);z-index:99}
  body:not(.home) .nav-links.open{display:flex}
- body:not(.home) .nav-links a,body:not(.home) .nav-links .developer-trigger{display:flex;align-items:center;gap:12px;color:#f3e8ff;padding:11px 16px;border-radius:12px;font-size:16px;line-height:1.5;font-weight:600;margin:0;border-bottom:none}
- body:not(.home) .nav-links .developer-trigger{width:100%;justify-content:flex-start;box-sizing:border-box;text-align:left;background:transparent}
+ body:not(.home) .nav-links a,body:not(.home) .nav-links .developer-trigger{display:flex;align-items:center;gap:12px;color:#f3e8ff;padding:11px 16px;border-radius:12px;font-size:16px;line-height:1.5;font-weight:600;margin:0;border-bottom:none;box-sizing:border-box;min-height:44px;width:100%;justify-content:center;text-align:center}
+ body:not(.home) .nav-links .developer-trigger{width:100%;justify-content:center;text-align:center;background:transparent;-webkit-appearance:none;appearance:none;font-family:inherit}
  body:not(.home) .nav-links a.on{background:rgba(168,85,247,.28);color:#fff;border-bottom:none}
  body:not(.home) .nav-links a .i{font-size:20px;color:#c4b5fd}
  body:not(.home) .nav-links a.on .i{color:#fff}
