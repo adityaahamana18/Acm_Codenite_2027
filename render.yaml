@@ -1,9 +1,13 @@
 services:
   - type: web
     name: hackathon-acm
-    runtime: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.9
+    runtime: static
+    buildCommand: npm --prefix frontend run build
+    staticPublishPath: ./static
+    routes:
+      - type: redirect
+        source: /register
+        destination: https://unstop.com/o/4UsLu01?utm_medium=Share&utm_source=ronakgup73711&utm_campaign=Online_coding_challenge
+      - type: redirect
+        source: /team-registration
+        destination: https://unstop.com/o/4UsLu01?utm_medium=Share&utm_source=ronakgup73711&utm_campaign=Online_coding_challenge

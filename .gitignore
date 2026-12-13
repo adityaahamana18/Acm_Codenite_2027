@@ -8,7 +8,7 @@ venv/
 .venv/
 env/
 
-# Flask instance & SQLite database
+# Local SQLite data
 instance/*.db
 *.sqlite
 *.sqlite3
@@ -17,12 +17,10 @@ instance/*.db
 .env
 .env.*
 
-# Uploaded payment screenshots
+# Local uploads
 static/uploads/
 
 # Logs
-flask-server.err.log
-flask-server.out.log
 *.log
 
 # OS & Editor files
