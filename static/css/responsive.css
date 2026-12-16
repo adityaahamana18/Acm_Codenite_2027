@@ -168,28 +168,34 @@
  .btn-reg{display:none!important}
 }
 
-@media (max-width:699px){
- .developer-popover{padding:.75rem}
- .developer-profile-card{width:min(100%,23.5rem);max-height:calc(100dvh - 1.5rem);overflow-y:auto;border-radius:1.25rem}
- .developer-card-header{height:7rem;padding:.75rem 1rem}
- .developer-card-eyebrow{max-width:calc(100% - 3rem);font-size:.56rem;padding:.38rem .52rem}
- .developer-popover-close{top:.65rem;right:.65rem;width:2.15rem;height:2.15rem;font-size:1.15rem}
- .developer-profile-body{padding:.1rem 1rem 0}
- .developer-profile-photo-wrap{top:-3.75rem;left:1rem;width:6.5rem;height:6.5rem;border-width:.26rem}
- .developer-profile-content{padding-top:3.25rem}
- .developer-name-row{gap:.38rem}
- .developer-name-row h2{font-size:1.42rem}
- .developer-dev-badge{font-size:.58rem}
- .developer-popover-role{font-size:.86rem}
- .developer-profile-subtitle{font-size:.68rem}
- .developer-project-description{margin-top:.65rem;padding:.68rem .72rem;font-size:.68rem;line-height:1.5}
- .developer-popover-links{grid-template-columns:1fr;gap:.45rem;margin-top:.65rem}
- .developer-popover-links a{height:2.55rem;font-size:.68rem}
- .developer-popover-links a span{font-size:.62rem}
- .developer-email{height:2.15rem;font-size:.66rem}
- .developer-tech-stack{gap:.32rem;margin:.55rem 1rem 0;padding:.55rem 0 0}
- .developer-tech-stack span{padding:.26rem .45rem;font-size:.58rem}
- .developer-card-footer{margin:.55rem 0 0;padding:.65rem 1rem .65rem;font-size:.58rem}
+@media (max-width:767px){
+ .developer-popover{padding:12px 0}
+ .developer-profile-card{width:min(94vw,480px);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:20px;font-size:16px}
+ .developer-card-header{position:sticky;top:0;z-index:2;height:112px;padding:12px 16px}
+ .developer-card-eyebrow{max-width:calc(100% - 48px);font-size:11px;padding:7px 9px}
+ .developer-popover-close{top:10px;right:12px;width:38px;height:38px;font-size:22px}
+ .developer-profile-body{padding:2px 18px 0}
+ .developer-profile-photo-wrap{top:-58px;left:18px;z-index:3;width:112px;height:112px;border-width:5px}
+ .developer-profile-content{padding-top:58px}
+ .developer-name-row{gap:8px;flex-wrap:wrap}
+ .developer-name-row h2{font-size:25px;line-height:1.15}
+ .developer-dev-badge{font-size:11px;padding:3px 7px}
+ .developer-popover-role{font-size:16px}
+ .developer-profile-subtitle{font-size:13px}
+ .developer-project-description{margin-top:12px;padding:12px 14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+ .developer-popover-links{grid-template-columns:1fr;gap:8px;margin-top:12px}
+ .developer-popover-links a{height:46px;font-size:14px}
+ .developer-popover-links a span{font-size:13px}
+ .developer-email{height:42px;font-size:13px;overflow-wrap:anywhere}
+ .developer-tech-stack{gap:7px;margin:12px 18px 0;padding:12px 0 0}
+ .developer-tech-stack span{padding:6px 9px;font-size:12px}
+ .developer-card-footer{gap:10px;margin:10px 0 0;padding:12px 18px 14px;font-size:12px}
+ .developer-card-footer span{min-width:0}
+}
+
+@media (min-width:768px) and (max-width:1099px){
+ .developer-popover{padding:20px}
+ .developer-profile-card{width:min(560px,calc(100vw - 40px));max-height:92vh;max-height:92dvh}
 }
 
 @media (max-width:768px){
