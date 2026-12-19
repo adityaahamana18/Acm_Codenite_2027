@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: hackathon-acm
+    runtime: static
+    buildCommand: npm --prefix frontend run build
+    staticPublishPath: ./static
