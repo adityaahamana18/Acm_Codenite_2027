@@ -4,7 +4,7 @@
   "private": true,
   "description": "Static ACM CodeNite website",
   "scripts": {
-    "build": "npm --prefix frontend run build",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend",
     "dev": "npm --prefix frontend run dev"
   }
 }
