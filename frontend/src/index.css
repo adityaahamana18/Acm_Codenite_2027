@@ -581,13 +581,19 @@ body.loader-active { overflow: hidden; }
 .final-cta .button { min-width: 250px; }
 footer {
   min-height: 120px; padding: 24px 4vw; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center;
+  display: grid; grid-template-columns: .7fr 1.4fr .7fr .9fr; gap: 24px; align-items: center;
   background: var(--ink); color: var(--white);
 }
 .footer-brand { display: flex; align-items: center; gap: 10px; width: fit-content; }
 .footer-brand img { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--lime); background: var(--white); }
 .footer-brand strong { font: 800 13px "Sora"; }
 footer p { text-align: center; color: var(--grey); font: 700 8px "JetBrains Mono"; line-height: 1.8; }
+.footer-contact { display: flex; flex-direction: column; gap: 5px; font: 700 9px "JetBrains Mono"; }
+.footer-contact > span { color: var(--lime); margin-bottom: 3px; }
+.footer-contact a { color: var(--white); }
+.footer-contact p { display: block; margin: 0; text-align: left; color: var(--grey); }
+.footer-social { display: flex; flex-direction: column; gap: 8px; }
+.footer-social a { display: inline-flex; align-items: center; gap: 5px; font: 700 9px "JetBrains Mono"; text-transform: uppercase; }
 .developer-button {
   justify-self: center; display: inline-flex; align-items: center; gap: 6px;
   border: 1px solid var(--lime); padding: 9px 12px;
@@ -794,7 +800,7 @@ footer p { text-align: center; color: var(--grey); font: 700 8px "JetBrains Mono
   .participation-grid p { grid-column: 2; }
 
   .submission { grid-template-columns: 1fr; }
-  .submission-copy { min-height: 440px; }
+  .submission-copy { min-height: 0; padding: 64px 16px 36px; }
   .submission-actions { display: grid; }
   .submission-actions .button { width: 100%; }
   .submission-spec { min-height: 480px; }
@@ -824,9 +830,11 @@ footer p { text-align: center; color: var(--grey); font: 700 8px "JetBrains Mono
   .final-cta { min-height: 620px; padding: 80px 16px; }
   .final-cta h2 { font-size: clamp(58px,17vw,82px); }
   .final-cta .button { width: 100%; min-height: 60px; }
-  footer { min-height: 120px; grid-template-columns: 1fr auto; gap: 14px; padding: 18px 16px; }
-  footer p { display: none; }
-  .developer-button { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  footer { min-height: 220px; grid-template-columns: 1fr auto; gap: 18px; padding: 18px 16px; align-items: start; }
+  .footer-contact { grid-column: 1 / -1; grid-row: 2; }
+  .footer-contact p { display: block; }
+  .footer-social { grid-column: 2; grid-row: 1; justify-self: end; }
+  .developer-button { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
   .footer-top { font-size: 8px; }
   .developer-modal-backdrop { padding: 10px; }
   .developer-modal { width: 100%; max-height: calc(100vh - 20px); }
