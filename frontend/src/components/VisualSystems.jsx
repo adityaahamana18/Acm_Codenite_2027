@@ -35,7 +35,7 @@ export function HalftoneOverlay({ variant = "black" }) {
 
 export function FloatingCode({ density = "normal" }) {
   const lines = density === "dense"
-    ? ["const build = () => impact", "0x1A // debug", "if (idea) ship()", "<40> teams.ready", "npm run future", "0 1 1 0 2 0 7", "AI.status = trust", "git push origin change"]
+    ? ["const build = () => impact", "0x1A // debug", "if (idea) ship()", "<50> teams.ready", "npm run future", "0 1 1 0 2 0 7", "AI.status = trust", "git push origin change"]
     : ["const impact = build()", "compile('future')", "async: 12h", "team.lock()", "NODE_01"];
   return (
     <div className="floating-code" aria-hidden="true">
@@ -72,7 +72,7 @@ export function CinematicBackground() {
       </svg>
       <div className="ambient-scan" />
       <div className="ambient-data" aria-hidden="true">
-        {["0x1A", "const future", "NODE.07", "40 teams", "build()", "0 1 1 0"].map((text, index) => (
+        {["0x1A", "const future", "NODE.07", "50 teams", "build()", "0 1 1 0"].map((text, index) => (
           <span key={text} style={{ "--data-index": index }}>{text}</span>
         ))}
       </div>

@@ -4,9 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowDown, ArrowRight, ChevronDown, ExternalLink, FileText,
-  MapPin, Menu, Terminal, Trophy, X
+  Mail, MapPin, Menu, Terminal, Trophy, X
 } from "lucide-react";
 import { eventData } from "./data/eventData";
+import acmLogo from "./assets/acm-logo.png";
 import { CinematicBackground, IncursionRail, MouseLighting, ParticleNetwork } from "./components/VisualSystems";
 import Preloader from "./components/Preloader";
 
@@ -94,7 +95,7 @@ function Countdown() {
   );
 }
 
-function Navbar() {
+function Navbar({ onOpenDeveloper }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("hero");
@@ -159,7 +160,7 @@ function Navbar() {
   return (
     <nav ref={navRef} className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <a className="nav-brand" href="#hero" aria-label="ACM CodeNite 2027">
-        <span className="brand-mark">A</span>
+        <img className="brand-mark" src={acmLogo} alt="MITS ACM Student Chapter" />
         <span className="brand-name">ACM <b>/</b> CODENITE 2027</span>
       </a>
       <div className="nav-links">
@@ -167,6 +168,9 @@ function Navbar() {
           <a key={id} href={`#${id}`} className={active === id ? "active" : ""}>{label}</a>
         ))}
       </div>
+      <button className="nav-developer" type="button" onClick={onOpenDeveloper}>
+        Developer
+      </button>
       <a className="nav-cta" href={eventData.registrationLink} target="_blank" rel="noreferrer">
         Register <ArrowRight size={15}/>
       </a>
@@ -212,6 +216,17 @@ function Navbar() {
               <a role="menuitem" className="mobile-register" href={eventData.registrationLink} target="_blank" rel="noreferrer" onClick={closeMenu}>
                 Register your team <ExternalLink/>
               </a>
+              <button
+                type="button"
+                role="menuitem"
+                className="mobile-developer"
+                onClick={() => {
+                  closeMenu();
+                  onOpenDeveloper();
+                }}
+              >
+                Official Portal Developer
+              </button>
             </motion.div>
           </>
         )}
@@ -321,7 +336,7 @@ function Hero({ ready = true }) {
       <div className="hero-bottom">
         <div className="hero-meta">
           <div><small>DATE</small><strong>17.01.2027</strong></div>
-          <div><small>LOCATION</small><strong>MITS GWALIOR</strong></div>
+          <div><small>LOCATION</small><a href="https://maps.google.com/?q=Madhav+Institute+of+Technology+and+Science+Gwalior" target="_blank" rel="noreferrer"><strong>MITS GWALIOR</strong></a></div>
           <div><small>TEAM</small><strong>03—04</strong></div>
           <div><small>PRIZE POOL</small><strong>₹50,000+</strong></div>
         </div>
@@ -363,7 +378,7 @@ function About() {
           {[
             ["NATIONAL", "Software development, open to teams across India"],
             ["SCREENING", "Online PPT evaluation before the finale"],
-            ["SHORTLIST", "Top 40 teams selected"],
+            ["SHORTLIST", "Top 50 teams selected"],
             ["FINALE", "12-hour offline build at MITS Gwalior"],
           ].map(([label, text], index) => (
             <motion.div className="about-item" key={label} whileHover={{ x: 6 }}>
@@ -397,7 +412,7 @@ function Stats() {
     <section className="stats" ref={ref}>
       <div className="stat-cell"><p>01 / DURATION</p><strong className="stat-number" data-count="12">00</strong><span>HOURS</span></div>
       <div className="stat-cell"><p>02 / PRIZE POOL</p><strong className="stat-number">₹50K+</strong><span>TOTAL</span></div>
-      <div className="stat-cell"><p>03 / FINALISTS</p><strong className="stat-number" data-count="40">00</strong><span>TOP TEAMS</span></div>
+      <div className="stat-cell"><p>03 / FINALISTS</p><strong className="stat-number" data-count="50">00</strong><span>TOP TEAMS</span></div>
       <div className="stat-cell"><p>04 / TEAM SIZE</p><strong className="stat-number">03—04</strong><span>MEMBERS</span></div>
     </section>
   );
@@ -425,9 +440,12 @@ function Tracks() {
           </div>
           <h3>{tracks[active][1].replace("\n", " ")}</h3>
           <p>{tracks[active][2]}</p>
+          <a className="track-link" href={eventData.problemStatementsLink} target="_blank" rel="noreferrer">View problem statements <ExternalLink size={14}/></a>
         </motion.div>
       </div>
-      <div className="open-track"><span>OPEN INNOVATION</span><strong>NO LIMITS. JUST BUILD.</strong><b>→</b></div>
+      <a className="open-track" href={eventData.registrationLink} target="_blank" rel="noreferrer" aria-label="Register now for ACM CodeNite 2027">
+        <span>OPEN INNOVATION</span><strong>NO LIMITS. JUST BUILD.</strong><b>→</b>
+      </a>
     </section>
   );
 }
@@ -442,7 +460,7 @@ function Timeline() {
           <p>REMOTE / 14 DEC — 03 JAN</p>
           <h3>Online screening</h3>
           <ol>
-            {["Register on Unstop", "Choose a problem", "Prepare official PPT", "Submit the proposal", "Qualify among top 40"].map((item, i) => <li key={item}><span>{i + 1}</span>{item}</li>)}
+            {["Register on Unstop", "Choose a problem", "Prepare official PPT", "Submit the proposal", "Qualify among top 50"].map((item, i) => <li key={item}><span>{i + 1}</span>{item}</li>)}
           </ol>
         </article>
         <div className="timeline-connector"><span/><i/><span/></div>
@@ -453,7 +471,7 @@ function Timeline() {
           <ol>
             {["12-hour development", "Prototype implementation", "Mentorship", "Final demonstration"].map((item, i) => <li key={item}><span>{i + 1}</span>{item}</li>)}
           </ol>
-          <div className="venue"><MapPin/> MITS GWALIOR</div>
+          <a className="venue" href="https://maps.google.com/?q=Madhav+Institute+of+Technology+and+Science+Gwalior" target="_blank" rel="noreferrer"><MapPin/> MITS GWALIOR</a>
         </article>
       </div>
     </section>
@@ -466,7 +484,7 @@ function Participation() {
     ["02", "Register", "Complete registration on Unstop."],
     ["03", "Frame", "Choose or define a real-world problem."],
     ["04", "Submit", "Prepare and submit the official PPT."],
-    ["05", "Build", "Top 40 teams develop at the finale."],
+    ["05", "Build", "Top 50 teams develop at the finale."],
   ];
   return (
     <section className="participation">
@@ -595,18 +613,86 @@ function FinalCTA() {
   );
 }
 
-function Footer() {
+function Footer({ onOpenDeveloper }) {
   return (
     <footer>
-      <a href="#hero" className="footer-brand"><span>ACM</span><strong>CODENITE 2027</strong></a>
-      <p>ACM Student Chapter<br/>MITS-DU Gwalior</p>
+      <a href="#hero" className="footer-brand"><img src={acmLogo} alt="MITS ACM Student Chapter" /><strong>CODENITE 2027</strong></a>
+      <button className="developer-button" type="button" onClick={onOpenDeveloper}>
+        Developed by <strong>Aditya Ahamana</strong> <ExternalLink size={13}/>
+      </button>
       <a href="#hero" className="footer-top">Back to top <ArrowRight/></a>
     </footer>
   );
 }
 
+function DeveloperModal({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+          <motion.div
+            className="developer-modal-backdrop"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) onClose();
+            }}
+          >
+            <motion.section
+              className="developer-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="developer-name"
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 18, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="developer-modal-kicker">
+                <span><b>&lt;/&gt;</b> OFFICIAL PORTAL DEVELOPER</span>
+                <button type="button" onClick={onClose} aria-label="Close developer profile"><X size={18}/></button>
+              </div>
+              <div className="developer-modal-content">
+                <img className="developer-photo" src="/aditya-ahamana.jpg" alt="Aditya Ahamana" />
+                <div className="developer-heading">
+                  <h2 id="developer-name">Aditya Ahamana</h2>
+                  <span>DEV</span>
+                </div>
+                <p className="developer-role">Full Stack Web Developer</p>
+                <p className="developer-lead">ACM CodeNite 2027 • Web Experience</p>
+                <p className="developer-bio">Built and maintained the ACM CodeNite 2027 web experience.</p>
+                <div className="developer-links">
+                  <a href="https://linkedin.com/in/adityaahamana" target="_blank" rel="noreferrer">LinkedIn Profile <ExternalLink size={13}/></a>
+                  <a href="https://github.com/adityaahamana18" target="_blank" rel="noreferrer">GitHub Profile <ExternalLink size={13}/></a>
+                </div>
+                <a className="developer-email" href="mailto:adityaahamana18@gmail.com"><Mail size={15}/> adityaahamana18@gmail.com</a>
+                <div className="developer-modal-footer"><span>Built for <b>ACM CodeNite 2027</b></span><span>CODENITE • 2027</span></div>
+              </div>
+            </motion.section>
+          </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [developerOpen, setDeveloperOpen] = useState(false);
   const finishLoading = useCallback(() => {
     document.body.classList.remove("loader-active");
     setLoading(false);
@@ -707,12 +793,13 @@ export default function App() {
         <div className={`homepage-shell ${loading ? "homepage-hidden" : "homepage-ready"}`} aria-hidden={loading}>
           <CinematicBackground/>
           <IncursionRail/>
-          <MouseLighting/><Progress/><Navbar/>
+          <MouseLighting/><Progress/><Navbar onOpenDeveloper={() => setDeveloperOpen(true)}/>
           <main>
             <Hero key={loading ? "hero-loading" : "hero-ready"} ready={!loading}/><About/><Stats/><Tracks/><Timeline/><Participation/><Submission/><Judging/><Prizes/><Rules/><FAQ/><FinalCTA/>
           </main>
-          <Footer/>
+          <Footer onOpenDeveloper={() => setDeveloperOpen(true)}/>
         </div>
+        <DeveloperModal open={developerOpen} onClose={() => setDeveloperOpen(false)} />
       </div>
     </MotionConfig>
   );

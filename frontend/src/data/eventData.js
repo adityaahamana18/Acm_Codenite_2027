@@ -8,11 +8,12 @@ export const eventData = {
   venue: "MITS GWALIOR",
   prizePool: "₹50,000+",
   teamSize: "03–04",
-  topTeams: 40,
+  topTeams: 50,
   duration: "12 HOURS",
   deadline: "03 JANUARY 2027 | 11:59 PM IST",
   registrationLink: "https://unstop.com/o/4UsLu01?lb=usefssPD&utm_medium=Share&utm_source=WhatsApp&utm_campaign=Btec2jad1755",
   pptLink: "https://docs.google.com/presentation/d/1fDvSrjqYB0So0VaSbYs6swlQIc3uB3kH/edit?usp=sharing",
+  problemStatementsLink: "https://drive.google.com/file/d/1izEMtS8mRDC-OtPeK-PLgtH2wuOJe_i_/view?usp=sharing",
 
   navLinks: [
     { label: "01 // ARENA", href: "#hero" },
@@ -26,7 +27,7 @@ export const eventData = {
   introPillars: [
     { code: "SYS.01", label: "National-level software development hackathon" },
     { code: "SYS.02", label: "Online PPT screening round" },
-    { code: "SYS.03", label: "Top 40 finalist teams selected" },
+    { code: "SYS.03", label: "Top 50 finalist teams selected" },
     { code: "SYS.04", label: "Offline 12-hour development finale at MITS Gwalior" },
     { code: "SYS.05", label: "Live mentorship and working prototype demonstration" },
   ],
@@ -34,7 +35,7 @@ export const eventData = {
   stats: [
     { num: 12, prefix: "", suffix: "HOURS", label: "NON-STOP DEVELOPMENT", coord: "T+12:00:00" },
     { num: 50, prefix: "₹", suffix: "K+", label: "TOTAL PRIZE POOL", coord: "BOUNTY.POOL" },
-    { num: 40, prefix: "TOP ", suffix: "", label: "FINALIST TEAMS", coord: "QUALIFIERS" },
+    { num: 50, prefix: "TOP ", suffix: "", label: "FINALIST TEAMS", coord: "QUALIFIERS" },
     { num: null, display: "03–04", suffix: "DEVS", label: "TEAM MEMBERS", coord: "SQUAD.SIZE" },
   ],
 
@@ -93,7 +94,7 @@ export const eventData = {
         "Choose an organiser-provided or self-defined problem",
         "Prepare the official PPT",
         "Submit through Unstop",
-        "Top 40 teams qualify",
+        "Top 50 teams qualify",
       ],
     },
     {
@@ -181,7 +182,7 @@ export const eventData = {
     },
     {
       question: "What happens after PPT submission?",
-      answer: "Registered teams submit through the online screening round. The top 40 teams qualify for the offline 12-hour grand finale at MITS Gwalior.",
+      answer: "Registered teams submit through the online screening round. The top 50 teams qualify for the offline 12-hour grand finale at MITS Gwalior.",
     },
     {
       question: "What should the PPT include?",
