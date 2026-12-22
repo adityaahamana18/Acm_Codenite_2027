@@ -480,19 +480,19 @@ function Timeline() {
 
 function Participation() {
   const steps = [
-    ["01", "Assemble", "Build a team of 3–4 eligible students."],
-    ["02", "Register", "Complete registration on Unstop."],
-    ["03", "Frame", "Choose or define a real-world problem."],
-    ["04", "Submit", "Prepare and submit the official PPT."],
-    ["05", "Build", "Top 50 teams develop at the finale."],
+    ["Assemble", "Build a team of 3–4 eligible students."],
+    ["Register", "Complete registration on Unstop."],
+    ["Frame", "Choose or define a real-world problem."],
+    ["Submit", "Prepare and submit the official PPT."],
+    ["Build", "Top 50 teams develop at the finale."],
   ];
   return (
     <section className="participation">
       <SectionTitle index="04" label="Participation" title="HOW TO" accent="ENTER."/>
       <div className="participation-grid">
-        {steps.map(([number, title, text], index) => (
-          <motion.article key={number} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.45, delay: index * 0.05 }}>
-            <span>{number}</span><h3>{title}</h3><p>{text}</p>
+        {steps.map(([title, text], index) => (
+          <motion.article key={title} initial={false} animate={{ opacity: 1, y: 0 }}>
+            <span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p>
           </motion.article>
         ))}
       </div>
@@ -513,7 +513,7 @@ function Submission() {
       </div>
       <div className="submission-spec">
         {eventData.pptRequirements.map((item, index) => (
-          <motion.div key={item.title} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }}>
+          <motion.div key={item.title} initial={false} animate={{ opacity: 1, x: 0 }}>
             <span>{item.idx}</span><div><strong>{item.title}</strong><p>{item.detail}</p></div>
           </motion.div>
         ))}
@@ -528,7 +528,7 @@ function Judging() {
       <SectionTitle index="06" label="Judging" title="CODE ISN'T" accent="ENOUGH."/>
       <div className="judging-grid">
         {judging.map(([number, title, text]) => (
-          <motion.article key={number} whileHover={{ y: -5 }}>
+          <motion.article key={number} initial={false} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -5 }}>
             <span>{number}</span><h3>{title}</h3><p>{text}</p>
           </motion.article>
         ))}
@@ -617,10 +617,20 @@ function Footer({ onOpenDeveloper }) {
   return (
     <footer>
       <a href="#hero" className="footer-brand"><img src={acmLogo} alt="MITS ACM Student Chapter" /><strong>CODENITE 2027</strong></a>
+      <div className="footer-contact">
+        <span>CONTACT ACM</span>
+        <a href="mailto:mitsacmstudentchapter28@gmail.com">mitsacmstudentchapter28@gmail.com</a>
+        <p>Ronak · <a href="tel:+917415012898">+91 74150 12898</a></p>
+        <p>Tanishka · <a href="tel:+917067409995">+91 70674 09995</a></p>
+      </div>
+      <div className="footer-social">
+        <a href="https://www.linkedin.com/company/mits-acm-student-chapter-2026-27" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={12}/></a>
+        <a href="https://www.instagram.com/acm.mits/" target="_blank" rel="noreferrer">Instagram <ExternalLink size={12}/></a>
+        <a href="#hero" className="footer-top">Back to top <ArrowRight size={12}/></a>
+      </div>
       <button className="developer-button" type="button" onClick={onOpenDeveloper}>
         Developed by <strong>Aditya Ahamana</strong> <ExternalLink size={13}/>
       </button>
-      <a href="#hero" className="footer-top">Back to top <ArrowRight/></a>
     </footer>
   );
 }
@@ -744,20 +754,7 @@ export default function App() {
         gsap.from(article, { y: 45, opacity: 0, duration: 0.7, ease: "power3.out", delay: index * 0.12, scrollTrigger: { trigger: ".timeline-grid", start: "top 78%" } });
       });
       gsap.from(".timeline-connector i", { scaleX: 0, transformOrigin: "left", duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".timeline-grid", start: "top 78%" } });
-      gsap.utils.toArray(".participation-grid article").forEach((step, index) => {
-        gsap.from(step, { y: 30, opacity: 0, duration: 0.5, delay: index * 0.07, scrollTrigger: { trigger: ".participation-grid", start: "top 82%" } });
-      });
-      gsap.utils.toArray(".submission-spec > div").forEach((row, index) => {
-        gsap.from(row, { x: 24, opacity: 0, duration: 0.45, delay: index * 0.06, scrollTrigger: { trigger: ".submission-spec", start: "top 82%" } });
-      });
-      gsap.utils.toArray(".judging-grid article").forEach((card, index) => {
-        gsap.from(card, { y: 30, opacity: 0, duration: 0.5, delay: index * 0.06, scrollTrigger: { trigger: ".judging-grid", start: "top 82%" } });
-      });
       gsap.from(".prize-main h2", { y: 70, opacity: 0, scale: 0.94, duration: 0.85, ease: "power4.out", scrollTrigger: { trigger: ".prizes", start: "top 68%" } });
-      gsap.from(".prize-side li", { x: 24, opacity: 0, stagger: 0.06, duration: 0.45, scrollTrigger: { trigger: ".prize-side", start: "top 82%" } });
-      gsap.utils.toArray(".faq-item").forEach((item, index) => {
-        gsap.from(item, { y: 18, opacity: 0, duration: 0.45, delay: index * 0.05, scrollTrigger: { trigger: ".faq-list", start: "top 82%" } });
-      });
       gsap.from(".final-cta h2", { y: 55, opacity: 0, duration: 0.85, ease: "power4.out", scrollTrigger: { trigger: ".final-cta", start: "top 72%" } });
       gsap.from("footer", { y: 20, opacity: 0, duration: 0.5, scrollTrigger: { trigger: "footer", start: "top 92%" } });
     });
