@@ -20,7 +20,7 @@ const panels = [
   {
     num: "03", color: "#0066FF", bg: "#08081a",
     title: "Two Rounds. One Goal.",
-    text: "Online PPT screening → Top 40 teams → Offline finale at MITS Gwalior. Build. Experiment. Collaborate. Innovate.",
+    text: "Online PPT screening → Top 50 teams → Offline finale at MITS Gwalior. Build. Experiment. Collaborate. Innovate.",
     icon: "🚀",
   },
 ];
